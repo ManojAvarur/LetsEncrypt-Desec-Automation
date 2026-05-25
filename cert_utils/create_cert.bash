@@ -6,19 +6,20 @@ create_cert(){
     local email="$5"
     local dir="$6"
     local certbot_name="$7"
+    local certbot_dir="$dir/$certbot_name"
 
-    mkdir -p "$dir"/$certbot_name/{config,work,logs}
+    mkdir -p "$certbot_dir"/{config,work,logs}
 
-    local ini_file_loc="$dir/$certbot_name/config/$desec_domain.ini"
+    local ini_file_loc="$certbot_dir/config/$desec_domain.ini"
 
     echo "dns_desec_token = $desec_token" > "$ini_file_loc"
     chmod 600 "$ini_file_loc"
 
     certbot certonly \
         --authenticator dns-desec \
-        --config-dir "$dir/$certbot_name/config" \
-        --work-dir "$dir/$certbot_name/work" \
-        --logs-dir "$dir/$certbot_name/logs" \
+        --config-dir "$certbot_dir/config" \
+        --work-dir "$certbot_dir/work" \
+        --logs-dir "$certbot_dir/logs" \
         --dns-desec-credentials "$ini_file_loc" \
         -d "$desec_domain" \
         -d "$desec_subdomains" \

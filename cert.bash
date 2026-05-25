@@ -26,8 +26,8 @@ if ! is_cert_expired "$DESEC_DOMAIN" "$DIR" "$CERTBOT_NAME"; then
     exit
 fi
 
-create_cert "$PY" "$DESEC_TOKEN" "$DESEC_DOMAIN" "$SUB_DOMAINS" "$EMAIL" "$DIR"
+create_cert "$PY" "$DESEC_TOKEN" "$DESEC_DOMAIN" "$SUB_DOMAINS" "$EMAIL" "$DIR" "$CERTBOT_NAME"
 
 if [ $? -eq 0 ]; then
-    post_hook   
+    post_hook "$VENV"
 fi

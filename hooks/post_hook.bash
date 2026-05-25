@@ -5,4 +5,8 @@ post_hook() {
 
     # restart nginx
     sudo systemctl restart nginx  
+
+    # delete py venv (optional)
+    # local venv=$1
+    # rm -rf "$venv"   
 }

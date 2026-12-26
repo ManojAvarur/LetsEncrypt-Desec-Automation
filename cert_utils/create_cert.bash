@@ -6,7 +6,13 @@ create_cert(){
     local email="$5"
     local dir="$6"
     local certbot_name="$7"
+    local is_force_create="$8"
     local certbot_dir="$dir/$certbot_name"
+
+    if "$is_force_create"; then
+        echo "force deleting existing certificate(s)..."
+        rm -rf "$certbot_dir"
+    fi
 
     mkdir -p "$certbot_dir"/{config,work,logs}
 
